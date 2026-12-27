@@ -1,3 +1,4 @@
+import {interiors} from './indoors.js'
 import {skyRegion,detailLights,outside} from './horizon.js'
 import {course} from './course.js'
 import {grove} from './flora.js'
@@ -52,7 +53,9 @@ const joburg=[
  ['Market Theatre','Newtown',-1275,374,18,null,'Look for the low buildings of the former market near the south end of the bridge.',320],
  ['Gandhi Square','Marshalltown',-163,963,18,null,'Start at the bus terminus, a few city blocks southwest of the Carlton Centre.',290],
  ['Wits Art Museum','Braamfontein',-1212,-573,18,null,'The museum stands at the edge of the Wits campus, north of the railway lines.',295],
- ['Joubert Park','Joubert Park',193,-116,20,null,'Look for Johannesburg Art Gallery on the southern edge of the park.',330]
+ ['Joubert Park','Joubert Park',193,-116,20,null,'Look for Johannesburg Art Gallery on the southern edge of the park.',330],
+ ['Sandton City','Sandton Central',767,-9930,47,null,'Walk through the shopping galleries and take the lift between levels. The mall outline follows OpenStreetMap. Inside, the store layout is reconstructed.',424],
+ ['Nelson Mandela Square','Sandton Central',965,-10089,19,null,'Walk past the bronze monument and fountains into the shopping galleries. The plaza is based on its mapped outline.',126]
 ]
 function streets(scene,data,segs,blocks,india){
  const level=elevation(data),r=seed(47),tiles=new Map(),lines=[],col=[],paths=[]
@@ -105,6 +108,68 @@ function streets(scene,data,segs,blocks,india){
     put('tube',ox,3.65,oz,.18,7.3,.18,0x424852)
     put('box',ox-dz*side*.67,7.18,oz+dx*side*.67,1.65,.14,.24,0x484f52,-atan2(dx,dz)*-1)
     put('box_glow',ox-dz*side*1.27,7.1,oz+dx*side*1.27,.64,.15,.38,0xffe6a6)
+   }
+  }
+ }
+ // Road-edge treatments on the named public approach roads.
+ if(india)for(const [title,i] of data.streets||[]){
+  if(!/Khajamalai Main|Simco Road/.test(title))continue
+  for(const s of segments([data.roads[i]])){
+   const {x,z,dx,dz,l,w}=s,angle=atan2(dx,dz)
+   let put=b(x,z)
+   if(/Khajamalai/.test(title)&&w>=8)for(let at=1;at<l-1;at+=1.951){
+    put('box',x+dx*at,.27,z+dz*at,.53,.466,1.949,at%3.902>1.95?0xe9e7de:0x303036,angle)
+   }
+   if(l<13)continue
+   for(let side of [-1,1])for(let at=5;at<l-4;at+=10.2){
+    const xx=x+dx*at+side*dz*(w*.5+2.46),zz=z+dz*at-side*dx*(w*.5+2.46)
+    if(blocks.at(xx,zz))continue
+    put('box',xx,.736,zz,.184,1.349,6.327,0xe6decd,angle)
+    for(let a of [-3,0,3]){
+     put('box',xx+dx*a,.799,zz+dz*a,.333,1.527,.364,0xd5caba,angle)
+     put('box',xx+dx*a,1.565,zz+dz*a,.415,.137,.419,0x655148,angle)
+    }
+    for(let a of [-1,1])put('box',xx-dz*side*.11+dx*a*1.47,.785,zz+dx*side*.11+dz*a*1.47,.045,.842,2.327,0xf8f5e9,angle)
+   }
+  }
+ }
+ if(!india){
+  // Boundary walls, charcoal pavements, planting and yellow signal poles
+  // along Sandton, Rosebank and Melrose Arch approaches.
+  const r=seed(210)
+  for(let {x,z,dx,dz,l,w} of segs){
+   if(z>-5030||z<-14600||abs(x-624)>2660||l<15||w<6)continue
+   const a=atan2(dx,dz),business=hypot(x-862,z+9995)<850||hypot(x+255,z+5680)<430||hypot(x-2315,z+7242)<276
+   const arch=hypot(x-2315,z+7242)<276
+   for(let s of [-1,1]){
+    let tx=x+dx*l*.5+dz*s*(w*.5+1.406),tz=z+dz*l*.5-dx*s*(w*.5+1.406)
+    const put=b(tx,tz)
+    if(blocks.at(tx,tz))continue
+    put('box',tx,.128,tz,2.866,.169,l-2.1,arch?0xb76858:business?0xada6a1:0x9b957c,a)
+    put('box',tx-dz*s*1.32,.194,tz+dx*s*1.32,.195,.238,l-2,0xe3d7c0,a)
+    if(!business){
+     let x0=tx+dz*s*1.569,z0=tz-dx*s*1.569,col=r()>.46?0xe6dbbd:0xbfa797
+     for(let t=6;t<l-6;t+=15){
+      if(blocks.at(x0+dx*(t-l*.5),z0+dz*(t-l*.5)))continue
+      put('box',x0+dx*(t-l*.5),1.185,z0+dz*(t-l*.5),.28,2.333,9.41,col,a)
+      put('box',x0+dx*(t-l*.5),2.38,z0+dz*(t-l*.5),.441,.196,9.588,0x645852,a)
+      for(let k of [-4.6,4.6])put('box',x0+dx*(t-l*.5+k),1.303,z0+dz*(t-l*.5+k),.647,2.564,.689,col,a)
+     }
+    }
+    if(business&&l>36){
+     const u=tx-dx*(l/2-3),v=tz-dz*(l/2-3)
+     put('tube',u,2.89,v,.142,5.779,.142,0xe5ab23)
+     put('box',u-dz*s*1.935,5.627,v+dx*s*1.935,3.991,.163,.136,0xe7ab1c,a)
+     put('box',u-dz*s*3.718,5.169,v+dx*s*3.718,.392,1.167,.352,0x282622,a)
+     for(let i=0;i<3;i++)put('leaf_glow',u-dz*s*3.718+dx*.194,5.526-i*.357,v+dx*s*3.718+dz*.194,.243,.263,.087,i===0&&s===1?0xff543b:i===2&&s===-1?0x15db88:0x433531,a)
+    }
+    for(let k=8;k<l-4;k+=17+r()*9){
+     let u=tx+dx*(k-l*.5),v=tz+dz*(k-l*.5)
+     if(!blocks.at(u,v)){
+      if(arch)put('box',u,.61,v,1.109,.884,2.161,0x8e593d,a)
+      groveBatch.plant(u,level(u,v),v,(business?5.8:8.93)+r()*4)
+     }
+    }
    }
   }
  }
@@ -168,12 +233,17 @@ export async function create(ui,renderer,which){
  const {$,$$,icon,escape,india,read,save,pressed,pad,toast,beep,menu,modal,close}=ui
  const [data,route]=await Promise.all([fetch('./city.json').then(r=>r.json()),india?fetch('./route.json').then(r=>r.json()):[]])
  const level=elevation(data)
+ const special=india?await import('./temple.js'):await import('./sandton.js')
+ let mall,indoors,site
  const poi=await fetch('./places.json').then(r=>r.json())
  if(!india){
   const [n,b]=await Promise.all([fetch('./north.json').then(r=>r.json()),fetch('./suburbs.bin').then(r=>new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json())])
   data.north=n
-  data.outer=b.filter(a=>!(a[1]===916&&a[2]===-10869))
+  mall=await fetch('./sandton.json').then(r=>r.json())
+  const replace=new Set(mall.replace)
+  data.outer=b.filter(a=>!(a[1]===916&&a[2]===-10869)&&!replace.has(a.slice(0,5).join(',')))
 
+  data.outer.push(...mall.extra);data.north[0].push(...mall.streets)
   data.names.push(...data.north[2])
  }
  if(data.trees){let photo=new Image();photo.src='./cover.webp';try{await photo.decode();data.cover=photo}catch{}}
@@ -183,12 +253,28 @@ export async function create(ui,renderer,which){
  const places=(india?trichy:joburg).map(([name,area,x,z,y,model,note,d],i)=>({name,area,x,z,y,model,note,d,i}))
  if(!india){
   const {hydro}=await import('./hydro.js')
+  site=special.exterior(scene,level,mall,blocks.dark)
+  for(let i of [11,12])places[i].osm='https://www.openstreetmap.org/way/'+(i===11?223646718:564748101)
   lightsHydro=hydro(scene,level,blocks.dark)
   places.push({name:'Hydro Park',area:'86 Grayston Drive · Sandton',i:places.length,x:908,z:-10917,y:39,d:103,photo:'https://images.pp.co.za/listing/11742654/8yCHAiSbBkYHzDpAeBeuP7/600/450/contain/jpegorpng',note:'Look for the vertical lettering on the west wall. This model uses the mapped footprint and an exterior photo. Turn on View properties for the rental count.'})
+  for(const [name,x,z,y,d,note] of [
+   ['Melrose Arch',2341,-7106,15,185,'The High Street meets Melrose Boulevard here. Look for red masonry, setbacks and shop windows. Heights and finishes are estimates.'],
+   ['Rosebank Mall',-387,-5724,19,311,'Look east from the shopping centre toward The Zone and the Gautrain station. The mall follows the mapped exterior outline.'],
+   ['The Zone @ Rosebank',-187,-5846,19,229,'The Zone sits between the Rosebank Mall precinct and Oxford Road. The model follows the building outline.'],
+   ['Standard Bank Rosebank',-133,-5487,51,202,'The glazed blocks and central atrium face Baker Street. This model uses the mapped building parts and heights.']
+  ])places.push({name,x,z,y,d,note,area:name==='Melrose Arch'?'Melrose North':'Rosebank',i:places.length})
+  places.push({i:places.length,name:'The Leonardo',x:1063,z:-10431,y:234,d:463,area:'Sandton Central',note:'Look above Maude Street for the tower rising behind Nelson Mandela Square.'})
   const {areas}=await fetch('./listings.json').then(r=>r.json())
-  for(let name of ['Hyde Park','Rosebank','Sandton Central','Sandown','Morningside','Bryanston','Fourways','Ferndale','Rivonia','Illovo']){
+  for(let name of ['Hyde Park','Rosebank','Sandton Central','Sandown','Morningside','Bryanston','Fourways','Ferndale','Rivonia','Illovo','River Club','Parkmore','Sandhurst']){
    const q=areas.find(a=>a[0]===name)
    if(q)places.push({i:places.length,name,area:'Northern suburbs',x:q[2],z:q[3],y:28,d:455,note:'Explore '+name+' from above. Turn on View properties to see rental listings for the area and individual buildings.'})
+  }
+ }
+ if(!india){
+  const references={'Sandton City':'1MxI7x1L8g8','Melrose Arch':'cFHEcSBvIJ0','Nelson Mandela Square':'r2B4x7cPbU4','Rosebank':'nOn9CmaB7Ww','Rosebank Mall':'nOn9CmaB7Ww','The Zone @ Rosebank':'nOn9CmaB7Ww','Illovo':'i30OFZBo2ak','River Club':'w9M4rTkf2eo&t=463s','Parkmore':'jlUDrtFXMRc','Sandhurst':'nQKrXnc6sng','Hyde Park':'7CzBYln6zGU&t=27s','Morningside':'KNO5gAf-Fg4','Sandton Central':'r2B4x7cPbU4'}
+  for(let q of places)if(references[q.name]){
+   q.clip='https://www.youtube.com/watch?v='+references[q.name]
+   q.osm??='https://www.openstreetmap.org/#map=17/'+(-26.198-q.z/111319.49).toFixed(6)+'/'+(28.045+q.x/99885).toFixed(6)
   }
  }
  const air=atmosphere(world,blocks)
@@ -226,7 +312,7 @@ export async function create(ui,renderer,which){
   }
  }
  const extra=india?[]:segments(data.north[0])
- const traffic=streets(scene,data,india?segs:segs.concat(extra.filter(s=>s.w>=8&&s.l>=20&&outside(s.x,s.z))),blocks,india)
+ const traffic=streets(scene,data,india?segs:segs.concat(extra.filter(s=>s.w>=6&&s.l>=13&&outside(s.x,s.z))),blocks,india)
  function add(name,x,z,angle=0,k=1){
   let m=landmark(name);m.position.set(x,level(x,z),z);m.rotation.y=angle;m.scale.setScalar(k);scene.add(m);return m
  }
@@ -237,7 +323,7 @@ export async function create(ui,renderer,which){
   for(let t of temples){
    if(t.name.startsWith('Jambukeswarar'))continue
    let area=t.z>7000&&t.x>-2200&&t.x<870?'K.K. Nagar area':t.z<-1800&&t.z>-3600&&t.x<500?'Srirangam area':'Trichy'
-   places.push({x:t.x,z:t.z,y:Math.min(23,Math.max(6,t.width*.43)),i:places.length,d:Math.min(245,85+t.depth*2),name:t.name,minor:true,area,note:'Mapped temple site · '+area+'. The architecture is an interpretation of this location.'})
+   places.push({x:t.x,z:t.z,y:Math.min(23,Math.max(6,t.width*.43)),i:places.length,d:Math.min(245,85+t.depth*2),name:t.name,minor:true,osm:t.osm?'https://www.openstreetmap.org/'+t.osm:null,area,note:'Mapped temple site · '+area+'. The architecture is an interpretation of this location.'})
   }
   let {put,flush}=inst(scene)
   for(let k of [-1,1])for(let z=-590;z<0;z+=8){
@@ -352,14 +438,14 @@ export async function create(ui,renderer,which){
    if(hypot(x-1215,z+827)<23)return 173
    if(hypot((x-1575)/100,(z+58)/115)<1)return 40
   }
-  return blocks.at(x,z)
+  return site?.height(x,z)||blocks.at(x,z)
  }
  function placeOnRoad(x,z,angle){
   let c=closest(roadsAt(x,z),x,z,india?4:6),{dx,dz,w}=c.seg,rad=atan2(dx,-dz)
   if(cos(rad-angle)<0){rad+=PI;dx=-dx;dz=-dz}
   let lane=mode==='walk'?w*.43:min(w*.22,2.8)
   p.x=c.x+dz*lane;p.z=c.z-dx*lane;p.yaw=rad;p.y=0
-  if(blocks.at(p.x,p.z)){p.x=c.x;p.z=c.z}
+  if(blocks.at(p.x,p.z)||site?.height(p.x,p.z)){p.x=c.x;p.z=c.z}
  }
  // Keep the craft and the rider in the same world through the approach,
  // touchdown and step off. The camera follows both before returning to play.
@@ -513,6 +599,7 @@ export async function create(ui,renderer,which){
  }
  function visit(q,m='fly'){
   close()
+  if(m==='walk'&&special.supports(q))return indoors.visit(q)
   if(q.name==='Hydro Park')q=places.find(v=>v.name===q.name)||q
   if(atlas?.active&&m==='fly'){atlas.focus(q);return}
   atlas?.mark(q);trip=null;setMode(m,true);focus=q
@@ -524,7 +611,7 @@ export async function create(ui,renderer,which){
   toast(q.name);lastLoc=''
  }
  function detail(q){
-  modal(escape(q.name),`<p>${escape(q.note||'Choose how to explore this location.')}</p><div class="refs">${[['Landmark photo',q.photo],['Google Maps',q.google],['OpenStreetMap',q.osm]].filter(a=>a[1]).map(([s,url])=>`<a href="${escape(url)}" target="_blank" rel="noopener">${s} ↗</a>`).join('')}</div>${['fly','drive','walk'].map(m=>menu('see'+m,m,{fly:'View from above',drive:india?'Take an auto':'Drive nearby',walk:'Walk nearby'}[m])).join('')}`,()=>{for(let m of ['fly','drive','walk'])$('#see'+m).onclick=()=>visit(q,m)})
+  modal(escape(q.name),`<p>${escape(q.note||'Choose how to explore this location.')}</p><div class="refs">${[['Landmark photo',q.photo],['Google Maps',q.google],['OpenStreetMap',q.osm]].filter(a=>a[1]).map(([s,url])=>`<a href="${escape(url)}" target="_blank" rel="noopener">${s} ↗</a>`).join('')}</div>${['fly','drive','walk'].map(m=>menu('see'+m,m,{fly:'View from above',drive:india?'Take an auto':'Drive nearby',walk:special.supports(q)?'Walk inside':'Walk nearby'}[m])).join('')}`,()=>{for(let m of ['fly','drive','walk'])$('#see'+m).onclick=()=>visit(q,m)})
  }
  const tours=india?[['River and Rockfort',[0,3,4,2,1]],['Temple island',[2,6,1]]]:[['Skyline tour',[0,1,4,3,2]],['Arts and heritage',[5,9,2,7,6]]]
  function takeTour(t,n=0){
@@ -561,6 +648,7 @@ export async function create(ui,renderer,which){
  function store(){save('last',record())}
  let dive
  function tick(dt){
+  if(indoors?.active)return indoors.tick(dt)
   if(dive?.active){dive.tick(dt);return}
   sim+=dt
   let gas=clamp((pressed('KeyW','ArrowUp')?1:0)-(pressed('KeyS','ArrowDown')?1:0)+pad.y,-1,1)
@@ -574,6 +662,7 @@ export async function create(ui,renderer,which){
    else{aim(focus,(india?.14:-2.86)+tripTime*.068);if(tripTime>11)advance()}
   }
   if(atlas.active)atlas.tick(dt)
+  indoors.proximity(atlas.active||race.active||landing||p.y>116?null:p)
   if(!trip&&!atlas.active&&!landing){
    if(onBus)busPos(dt)
    else{
@@ -600,6 +689,8 @@ export async function create(ui,renderer,which){
    p.x=q.x+sin(az)*range;p.z=q.z+cos(az)*range
    terrain=level(p.x,p.z)
    let above=max(18,(q.y*.72+range*(india?.35:.307))*Math.max(.42,1+tilt))
+   if(!india&&q.i===11)above*=1.48
+   if(!india&&q.i===12)above=Math.max(above,range*.78)
    p.y=max(surface(p.x,p.z)+5,base+above-terrain);p.yaw=-az
    if(height){range=height*.265;p.x=q.x+sin(az)*range;p.z=q.z+cos(az)*range;terrain=level(p.x,p.z);p.y=height}
    pitch=atan2(p.y+terrain-base-q.y*.51,range)
@@ -618,10 +709,10 @@ export async function create(ui,renderer,which){
   }
   if(parked&&mode==='walk')parked.animate(sim,0,false)
   if(race.active)race.tick(dt,velocity)
-  blocks.view(p.x,p.z,fly?india?1740:!india&&outside(p.x,p.z)?1540:2420:880)
+  blocks.view(p.x,p.z,fly?india?1740:!india&&outside(p.x,p.z)?2110:2420:880)
   world.follow(p.x,p.z,terrain);world.sun.castShadow=!fly||p.y<155
   scene.fog.density=1/(fly?max(p.y*2.45,india?1920:2460):815)
-  air.tick(sim,dt,p.x,terrain,p.z);lightsHydro?.()
+  air.tick(sim,dt,p.x,terrain,p.z);lightsHydro?.();site?.update(p.x,p.z)
   traffic(p,sim,fly);lighting(cam,fly,p)
   if(india){
     tiles.tide.value=sim
@@ -647,11 +738,12 @@ export async function create(ui,renderer,which){
   if(sim>mapTick){mapTick=sim+.079;nav.draw(p,fly?max(430,p.y*3):walking?125:232,main,onBus?route:[])}
  }
  atlas=overview(ui,places,air,{
+  supports:special.supports,
   locate(q){
    clearLanding();race?.end();endTrip();if(mode!=='fly')setMode('fly',true)
-   current().root.visible=false;focus=q;az=india?(q.i===28?-.197:.29):q.name==='Hydro Park'?-2.185:q.i===0?-2.66:q.i===2?-.45:.66;distance=1;tilt=0
+   current().root.visible=false;focus=q;az=india?(q.i===28?-.197:.29):q.i===12?1.74:q.i===11?-.225:q.name==='Hydro Park'?-2.185:q.i===0?-2.66:q.i===2?-.45:.66;distance=1;tilt=0
   },
-  move(d){if(sim>holdUntil&&!(india&&focus.i===28))az+=d},
+  move(d){if(sim>holdUntil&&!(india&&focus.i===28)&&!(!india&&focus.i===12))az+=d},
   names:()=>labels,labels:()=>{labels=!labels;ui.tools()},
   takeoff(id,prince=false){if(prince&&hero!==0){hero=0;save('hero',0);scene.remove(walker);person1=royal(0);walker=person1.root;walker.visible=false;scene.add(walker)}setCraft(id);showMode();toast('WASD to fly · Q / E for height · Space to boost · L to land',4200)},
   hop:q=>visit(q,mode==='fly'?'fly':mode==='bus'?'walk':mode),
@@ -678,6 +770,19 @@ export async function create(ui,renderer,which){
   }
  }
  const propertyView=properties(ui,data,level,q=>{height=0;$('#altSelect').value='0';visit(q,'fly')},surface)
+ indoors=interiors(ui,renderer,special,places,mall,{
+  prepare(q){
+   endTrip();clearLanding();race.end()
+   if(atlas.active)atlas.leave()
+   focus=q;atlas.mark(q);height=0;$('#altSelect').value='0'
+  },
+  exit(q,fly){
+   visit(q,'fly')
+   if(!fly)atlas.enter(q)
+   else {if(craft==='view')setCraft('jet');showMode()}
+  },
+  night:()=>air.hours>=18.4||air.hours<5.7
+ })
  function openSky(){
   if(mode!=='fly')setMode('fly')
   atlas.enter(focus.i!==undefined?focus:places[0])
@@ -693,8 +798,11 @@ export async function create(ui,renderer,which){
   if(which==='walk'){p.x=india?-120:1412;p.z=india?1095:620;p.yaw=1.45}
   setMode(['atlas','resume'].includes(which)?'fly':which,true);if(which==='atlas')atlas.enter();else atlas.mark(focus)
  }
- return {tick,map(){if(dive?.active)dive.leave();exploreMap()},escape(){if(dive?.active){dive.leave();return true}if(!atlas.active&&mode==='fly'){openSky();return true}return false},extra:()=>menu('flyRace','flag','Timed flight')+(india?'':menu('toReserves','fly','Fly to reserves')),bindExtra(){ $('#flyRace').onclick=race.start;if(!india)$('#toReserves').onclick=ui.reserves },get mode(){return mode},store,dispose(){clearLanding();dive?.dispose();world.dispose()},resize:()=>sizeCam(cam),
+ indoors.deepLink(focus)
+ return {tick,map(){if(indoors.active)return indoors.directory();if(dive?.active)dive.leave();exploreMap()},escape(){if(indoors.active){indoors.exit(false);return true}if(dive?.active){dive.leave();return true}if(!atlas.active&&mode==='fly'){openSky();return true}return false},extra:()=>indoors.active?'':menu('flyRace','flag','Timed flight')+(india?'':menu('toReserves','fly','Fly to reserves')),bindExtra(){ if(indoors.active)return;$('#flyRace').onclick=race.start;if(!india)$('#toReserves').onclick=ui.reserves },get mode(){return mode},store,dispose(){indoors.dismiss();clearLanding();dive?.dispose();world.dispose()},resize(){sizeCam(cam);indoors.resize()},
   press(k){
+   if(indoors.active)return indoors.press(k)
+   if(k==='KeyI'&&!dive?.active)return indoors.quick()
    if(landing)return
    if(dive?.active){if(k==='KeyU')dive.leave();return}
    if(india&&k==='KeyU'){if($('#riverDive').hidden)visit(places[2]);$('#riverDive').click();return}
@@ -713,8 +821,8 @@ export async function create(ui,renderer,which){
    if(k==='KeyE'&&mode==='bus')doors()
    if(k==='KeyT')takeTour(0)
   },
-  look(dx,dy){if(dive?.active)return dive.look(dx,dy);if(atlas.active){az-=dx*.005;tilt=clamp(tilt+dy*.005,-.58,2.9);holdUntil=sim+3;return}endTrip();if(mode==='fly')p.yaw+=dx*.004;else{orbit+=dx*.005;lookTime=sim+1.8}pitch=clamp(pitch+dy*.0034,-.82,mode==='fly'?1.52:.56)},
-  zoom(d){if(dive?.active)return dive.zoom(d);if(atlas.active){distance=clamp(distance+d*.001,.21,3.45);return}if(mode==='fly'){endTrip();camDist=clamp(camDist+d*.001,.68,2)}else camDist=clamp(camDist+d*.001,.6,2)},
+  look(dx,dy){if(indoors.active)return indoors.look(dx,dy);if(dive?.active)return dive.look(dx,dy);if(atlas.active){az-=dx*.005;tilt=clamp(tilt+dy*.005,-.58,2.9);holdUntil=sim+3;return}endTrip();if(mode==='fly')p.yaw+=dx*.004;else{orbit+=dx*.005;lookTime=sim+1.8}pitch=clamp(pitch+dy*.0034,-.82,mode==='fly'?1.52:.56)},
+  zoom(d){if(indoors.active)return indoors.zoom(d);if(dive?.active)return dive.zoom(d);if(atlas.active){distance=clamp(distance+d*.001,.21,3.45);return}if(mode==='fly'){endTrip();camDist=clamp(camDist+d*.001,.68,2)}else camDist=clamp(camDist+d*.001,.6,2)},
   tools:()=>ui.round('aerial','compass','Aerial view and weather')+ui.round('time',air.hours>=18.4||air.hours<5.7?'sun':'moon',air.hours>=18.4||air.hours<5.7?'Day mode':'Night mode')+ui.round('tags','pin',labels?'Hide labels':'Show labels'),
   bindTools(){
    $('#aerial').onclick=openSky;$('#openSky').onclick=openSky

@@ -53,14 +53,14 @@ export function overview(ui,places,air,ops){
  const {$,$$,icon,escape}=ui
  let active=false,rolling=false,q=null,at=0,quiet=false,elapsed=0,timeStamp=0,previousNames=true
  const hash=location.hash.slice(1)
- const priority=ui.india?[14,28,13,12,15,29,1,0,2]:[]
+ const priority=ui.india?[14,28,13,12,15,29,1,10,0,6,2]:[11,12,14,15,16,17,18,13,0]
  const ordered=priority.map(i=>places[i]).concat(places.filter(p=>!p.minor&&!priority.includes(p.i)))
- const initial=places.find(p=>slugify(p)===hash)||places[0]
+ const initial=places.find(p=>slugify(p)===hash||p.minor&&(slugify(p)||'temple')+'-'+p.i===hash)||places[0]
  $('#game').insertAdjacentHTML('beforeend',`<div id="atlas" class="dynamic" hidden>
-  <section class="atlas-copy"><button id="openHome">${ui.india?'Trichy':'Johannesburg'} ${icon('home')}</button><h1 id="viewName"></h1><div id="district"></div><p id="description"></p><div class="refList"><a id="refPhoto" target="_blank" rel="noopener" hidden>Landmark photo ↗</a><a id='osmRef' target='_blank' rel='noopener' hidden>OSM ↗</a><a id='mapRef' target='_blank' rel='noopener' hidden>Google Maps ↗</a></div></section>
+  <section class="atlas-copy"><button id="openHome">${ui.india?'Trichy':'Johannesburg'} ${icon('home')}</button><h1 id="viewName"></h1><div id="district"></div><p id="description"></p><div class="refList"><a id="clipLink" target="_blank" rel="noopener" hidden>Area video ↗</a><a id="refPhoto" target="_blank" rel="noopener" hidden>Landmark photo ↗</a><a id='osmRef' target='_blank' rel='noopener' hidden>OSM ↗</a><a id='mapRef' target='_blank' rel='noopener' hidden>Google Maps ↗</a></div><button id="enterFromSky" hidden></button></section>
   <button id="searchTown">${icon('search')}Find a place</button>
   <div class="belt"><nav id="sights">${ordered.map(p=>`<button id="focus${p.i}" data-site="${p.i}">${escape(p.name)}</button>`).join('')}</nav>
-  <div id="skybar">
+  <div id="skybar"><button id="skyInteriors">${ui.india?'Temple walks':'Mall &amp; Square'}</button>
     ${ui.india?'<button id="flyChola">Fly as Aditya</button>':''}<button id="flyTuk">${icon('fly')}Fly the tuk-tuk</button><button id="walkHere">Walk here</button><button id="driveHere">Drive</button><button id="flyHeli">Helicopter</button><button id="playTour">Take the tour</button><button id="goTrail">${ui.india?'Character & transport':'Reserves'}</button>
     <output id="dial"></output><input id="hour" aria-label="Hour of day" type="range" step=".01" min="0" max="23.99">
     <button id="midnight">Night</button><button id="now">Now</button><button id="cycle">Run the day</button>
@@ -83,10 +83,14 @@ export function overview(ui,places,air,ops){
  }
  function focus(p,reset=true){
    q=p;at=0
+   const inside=ops.supports(p)
+   $('#enterFromSky').hidden=!inside
+   $('#enterFromSky').textContent=ui.india?'Walk inside the temple →':p.i===12?'Walk the square →':'Walk inside Sandton City →'
+   $('#walkHere').textContent=inside?'Walk inside':'Walk here'
    if(reset){rolling=false;$('#playTour').textContent='Take the tour'}
    $('#viewName').textContent=p.name;$('#district').textContent=p.area||''
    $('#description').textContent=p.note||''
-   for(let [id,url] of [['#osmRef',p.osm],['#mapRef',p.google]]){
+   for(let [id,url] of [['#clipLink',p.clip],['#osmRef',p.osm],['#mapRef',p.google]]){
     $(id).hidden=!url
     if(url)$(id).href=url
    }
@@ -99,7 +103,7 @@ export function overview(ui,places,air,ops){
    if(p.i!==undefined)history.replaceState(null,'','#'+slugify(p))
    ops.locate(p);mark(p)
  }
- $('#game').insertAdjacentHTML('beforeend',`<nav id="placesBar" class="dynamic"><button id="allGames">${ui.india?'Games':'Home'}</button><button id="openSky">Sky &amp; weather</button>${ordered.map(p=>`<button data-dest="${p.i}">${escape(p.name)}</button>`).join('')}</nav>`)
+ $('#game').insertAdjacentHTML('beforeend',`<nav id="placesBar" class="dynamic"><button id="allGames">${ui.india?'Games':'Home'}</button><button id="insideLink">${ui.india?'Temple walks':'Mall &amp; Square'}</button><button id="openSky">Sky &amp; weather</button>${ordered.map(p=>`<button data-dest="${p.i}">${escape(p.name)}</button>`).join('')}</nav>`)
  $('#allGames').onclick=ui.menuHome
  const low=$('#placesBar')
  low.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))low.scrollLeft+=e.deltaY}
@@ -129,7 +133,7 @@ export function overview(ui,places,air,ops){
  slider.oninput=()=>{air.setHour(+slider.value);air.run(false);updateTime()}
  slider.onchange=()=>slider.blur()
  $('#goTrail').onclick=ui.india?ops.pick:ui.reserves
- $('#walkHere').onclick=()=>{leave();ops.near(q,'walk')};$('#driveHere').onclick=()=>{leave();ops.near(q,'drive')}
+ $('#enterFromSky').onclick=$('#walkHere').onclick=()=>{leave();ops.near(q,'walk')};$('#driveHere').onclick=()=>{leave();ops.near(q,'drive')}
  if(ui.india)$('#flyChola').onclick=()=>{leave();ops.takeoff('solo',true)}
  $('#flyTuk').onclick=()=>{leave();ops.takeoff('jet')}
  $('#flyHeli').onclick=()=>{leave();ops.takeoff('heli')}
