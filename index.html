@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08252e">
+<title>Johannesburg Explorer</title><meta name="description" content="Fly over Hillbrow, drive across Nelson Mandela Bridge or walk through Maboneng in 3D.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308252e'/%3E%3Ctext x='32' y='44' font-size='32' font-weight='900' font-family='sans-serif' fill='%23ffca67' text-anchor='middle'%3EJE%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./johannesburg.webp">
+<link rel="preload" as="font" type="font/woff2" href="./inter.woff2" crossorigin>
+<link rel="stylesheet" href="./style.css"></head>
+<body class="joburg" style="--cover:url(./johannesburg.webp)">
+<main id="home">
+<header class="intro">
+  <div class="eyebrow"><i data-icon="locate"></i>26.20° S &nbsp; / &nbsp; 28.05° E &nbsp; · &nbsp; South Africa</div>
+  <h1 class="hero-title">Johannesburg<span>Explorer</span></h1>
+</header>
+<section class="pitch">
+  <div class="eyebrow">Free to play &nbsp; · &nbsp; Best on desktop</div>
+  <p class="lead">Fly over Hillbrow, drive across Nelson Mandela Bridge or walk through Maboneng in 3D.</p>
+  <div class="pick" role="group" aria-label="Starting mode">
+    <button data-pick="fly" class="active" aria-pressed="true"><i data-icon="fly"></i>Fly</button>
+    <button data-pick="drive" aria-pressed="false"><i data-icon="drive"></i>Drive</button>
+    <button data-pick="walk" aria-pressed="false"><i data-icon="walk"></i>Walk</button>
+  </div>
+  <button class="cta" data-start="choice"><i data-icon="play"></i>Play now</button>
+  <button class="reserveLink" id="reserves"><i data-icon="flag"></i>Fly to reserves &amp; run trails &nbsp; →</button><div class="note"><i data-icon="save"></i><span id="saveNote">Your progress is saved in this browser.</span></div>
+</section>
+<footer>
+<div><button data-info="help">How to play</button><button data-info="about">About</button><button data-info="privacy">Privacy</button></div>
+<div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><button data-info="credits">Credits</button></div>
+</footer></main>
+<div id="game" hidden>
+  <canvas id="view" tabindex="0" aria-label="Johannesburg Explorer 3D view"></canvas>
+  <div id="labels"></div>
+  <button id="stat" aria-label="Open map"></button>
+  <button id="mini" aria-label="Open map"><canvas width="320" height="320"></canvas><span class="chip">Map &nbsp; M</span></button>
+  <div id="strip"><div id="helpbar"></div><div class="modebar" id="modes"></div></div>
+  <div id="meter" class="instrument"></div>
+  <div id="mission" class="glass" hidden></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="bottomControls"><div id="joy"><i></i></div><div class="pad"></div></div>
+  <div id="attrib"><a href="https://openmaptiles.org" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+</div>
+<aside id="tools" aria-label="Game controls"></aside>
+<div id="loader" role="status" hidden><b>Johannesburg Explorer</b><i></i><span>Building the scene…</span></div>
+<div id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
+<script type="module" src="./app.js"></script>
+</body></html>

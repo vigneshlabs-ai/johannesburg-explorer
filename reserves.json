@@ -1,0 +1,233 @@
+[
+ {
+  "name": "Melville Koppies Nature Reserve",
+  "lat": -26.169218,
+  "lon": 28.002568,
+  "region": "Melville",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/find-a-reserve/melville-koppies-nature-reserve",
+  "file": "trail-0.json",
+  "length": 538,
+  "kind": "Mapped path",
+  "alt": 1699
+ },
+ {
+  "name": "Klipriviersberg Nature Reserve",
+  "lat": -26.292381,
+  "lon": 28.016387,
+  "region": "Kibler Park",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/find-a-reserve/klipriviersberg-nature-reserve",
+  "file": "trail-1.json",
+  "length": 1248,
+  "kind": "Mapped path",
+  "alt": 1613
+ },
+ {
+  "name": "Kloofendal Nature Reserve",
+  "lat": -26.133987,
+  "lon": 27.881701,
+  "region": "Roodepoort",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/find-a-reserve/kloofendal-nature-reserve",
+  "file": "trail-2.json",
+  "length": 1247,
+  "kind": "Mapped path",
+  "alt": 1714
+ },
+ {
+  "name": "Rietfontein Nature Reserve",
+  "lat": -26.031118,
+  "lon": 28.040514,
+  "region": "Paulshof",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/find-a-reserve/rietfontein-nature-reserve",
+  "file": "trail-3.json",
+  "length": 795,
+  "kind": "Mapped path",
+  "alt": 1496
+ },
+ {
+  "name": "Walter Sisulu National Botanical Garden",
+  "lat": -26.08875,
+  "lon": 27.842848,
+  "region": "Roodepoort",
+  "source": "https://www.sanbi.org/gardens/walter-sisulu/visitor-information/information/",
+  "file": "trail-4.json",
+  "length": 1241,
+  "kind": "Mapped path",
+  "alt": 1506
+ },
+ {
+  "name": "The Wilds Nature Reserve",
+  "lat": -26.173102,
+  "lon": 28.052788,
+  "region": "Houghton",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/find-a-reserve/the-wilds-nature-reserve",
+  "file": "trail-5.json",
+  "length": 474,
+  "kind": "Mapped path",
+  "alt": 1711
+ },
+ {
+  "name": "Norscot Koppies Nature Reserve",
+  "lat": -26.030096,
+  "lon": 27.996618,
+  "region": "Douglasdale",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/walking-trails",
+  "file": "trail-6.json",
+  "length": 220,
+  "kind": "Virtual course",
+  "alt": 1451
+ },
+ {
+  "name": "Delta Park",
+  "lat": -26.124314,
+  "lon": 28.011264,
+  "region": "Blairgowrie",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/walking-trails",
+  "file": "trail-7.json",
+  "length": 1249,
+  "kind": "Mapped path",
+  "alt": 1563
+ },
+ {
+  "name": "Johannesburg Botanical Garden",
+  "lat": -26.153162,
+  "lon": 27.999878,
+  "region": "Emmarentia",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/walking-trails",
+  "file": "trail-8.json",
+  "length": 1247,
+  "kind": "Mapped path",
+  "alt": 1616
+ },
+ {
+  "name": "Alberts Farm Conservancy",
+  "lat": -26.162539,
+  "lon": 27.968992,
+  "region": "Northcliff",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/walking-trails",
+  "file": "trail-9.json",
+  "length": 1248,
+  "kind": "Mapped path",
+  "alt": 1660
+ },
+ {
+  "name": "Golden Harvest Park",
+  "lat": -26.068647,
+  "lon": 27.950839,
+  "region": "Northgate",
+  "source": "https://www.jhbcityparksandzoo.com/services-facilities/nature-reserves-bird-sanctuary/walking-trails",
+  "file": "trail-10.json",
+  "length": 1187,
+  "kind": "Mapped path",
+  "alt": 1528
+ },
+ {
+  "name": "Lonehill Koppies Nature Reserve",
+  "lat": -26.017486,
+  "lon": 28.02682,
+  "region": "Lonehill",
+  "source": "https://joburg.org.za/documents_/Documents/2019-20%20Annual%20Report/City%20of%20Johannesburg%20Annual%20Report%202019_20.pdf#page=384",
+  "file": "trail-11.json",
+  "length": 220,
+  "kind": "Virtual course",
+  "alt": 1449
+ },
+ {
+  "name": "Northcliff Ridge Eco Park",
+  "lat": -26.145813,
+  "lon": 27.966372,
+  "region": "Northcliff",
+  "source": "https://joburg.org.za/documents_/Documents/2019-20%20Annual%20Report/City%20of%20Johannesburg%20Annual%20Report%202019_20.pdf#page=384",
+  "file": "trail-12.json",
+  "length": 378,
+  "kind": "Mapped path",
+  "alt": 1796
+ },
+ {
+  "name": "Ruimsig Butterfly Reserve",
+  "lat": -26.078882,
+  "lon": 27.853131,
+  "region": "Ruimsig",
+  "source": "https://joburg.org.za/documents_/Documents/2019-20%20Annual%20Report/City%20of%20Johannesburg%20Annual%20Report%202019_20.pdf#page=384",
+  "file": "trail-13.json",
+  "length": 790,
+  "kind": "Mapped path",
+  "alt": 1534
+ },
+ {
+  "name": "Little Falls Ridge Nature Reserve",
+  "lat": -26.127178,
+  "lon": 27.889736,
+  "region": "Roodepoort",
+  "source": "https://joburg.org.za/documents_/Documents/2019-20%20Annual%20Report/City%20of%20Johannesburg%20Annual%20Report%202019_20.pdf#page=384",
+  "file": "trail-14.json",
+  "length": 1246,
+  "kind": "Mapped path",
+  "alt": 1715
+ },
+ {
+  "name": "Linksfield Ridge Nature Reserve",
+  "lat": -26.168409,
+  "lon": 28.109728,
+  "region": "Linksfield",
+  "source": "https://joburg.org.za/documents_/Documents/2019-20%20Annual%20Report/City%20of%20Johannesburg%20Annual%20Report%202019_20.pdf#page=384",
+  "file": "trail-15.json",
+  "length": 1247,
+  "kind": "Mapped path",
+  "alt": 1763
+ },
+ {
+  "name": "Northern Farm Nature Reserve",
+  "lat": -25.932627,
+  "lon": 27.956057,
+  "region": "Diepsloot",
+  "source": "https://northernfarm.org/",
+  "file": "trail-16.json",
+  "length": 1242,
+  "kind": "Mapped path",
+  "alt": 1357
+ },
+ {
+  "name": "Thaba Nature Reserve",
+  "lat": -26.302271,
+  "lon": 28.033325,
+  "region": "Johannesburg South",
+  "source": "https://www.wildjoburg.co.za/the-venue/",
+  "file": "trail-17.json",
+  "length": 796,
+  "kind": "Mapped path",
+  "alt": 1646
+ },
+ {
+  "name": "Langermann Koppie",
+  "lat": -26.194448,
+  "lon": 28.083308,
+  "region": "Kensington",
+  "source": "https://www.openstreetmap.org/way/868630234",
+  "file": "trail-18.json",
+  "length": 116,
+  "kind": "Mapped path",
+  "alt": 1779
+ },
+ {
+  "name": "Olifantsvlei Nature Reserve",
+  "lat": -26.316152,
+  "lon": 27.925744,
+  "region": "Johannesburg South",
+  "source": "https://joburg.org.za/documents_/Documents/24-25-CoJ-IDP-Final-Council.pdf#page=206",
+  "file": "trail-19.json",
+  "length": 220,
+  "kind": "Virtual course",
+  "alt": 1545
+ },
+ {
+  "name": "Boschkop Nature Reserve",
+  "lat": -26.089821,
+  "lon": 27.953792,
+  "region": "Boskruin",
+  "source": "https://www.openstreetmap.org/way/41415140",
+  "file": "trail-20.json",
+  "length": 220,
+  "kind": "Virtual course",
+  "alt": 1601
+ }
+]
